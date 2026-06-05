@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vinstl Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --forest:#2D5016;
+  --sage:#7A9E5F;
+  --sage-light:#A8C48A;
+  --sand:#D4B896;
+  --sand-light:#EDE0CC;
+  --warm-white:#FAF6EE;
+  --brown:#3B2410;
+  --brown-mid:#6B3F1F;
+  --cream:#F5ECD7;
+  --text-dark:#1C150D;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--warm-white);color:var(--text-dark);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4rem;background:rgba(28,21,13,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(168,196,138,0.2)}
+.logo{font-family:'Bodoni Moda',serif;font-size:1.6rem;font-weight:900;color:var(--sage-light);letter-spacing:3px}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--sage-light)}
+.nav-cta{background:var(--forest);color:var(--warm-white);padding:0.55rem 1.4rem;border-radius:3px;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:1px solid var(--sage);transition:all 0.3s}
+.nav-cta:hover{background:var(--sage);color:var(--brown)}
+
+/* HERO */
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80') center/cover no-repeat;filter:brightness(0.28) saturate(0.8)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(28,21,13,0.5) 0%,rgba(45,80,22,0.35) 50%,rgba(28,21,13,0.75) 100%)}
+.hero-content{position:relative;z-index:1;max-width:820px;padding:2rem}
+.hero-badge{display:inline-block;border:1px solid var(--sage-light);color:var(--sage-light);font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;padding:0.4rem 1.3rem;margin-bottom:1.8rem;border-radius:20px}
+.hero h1{font-family:'Bodoni Moda',serif;font-size:clamp(3.2rem,8vw,6.5rem);font-weight:900;line-height:1.02;margin-bottom:1.2rem;color:var(--warm-white)}
+.hero h1 em{font-style:italic;color:var(--sage-light)}
+.hero p{font-size:1.05rem;color:rgba(250,246,238,0.72);margin-bottom:2.8rem;font-weight:300;letter-spacing:0.5px;max-width:520px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--forest);color:var(--warm-white);padding:0.9rem 2.4rem;border-radius:3px;font-size:0.82rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:2px solid var(--sage);transition:all 0.3s}
+.btn-primary:hover{background:var(--sage);color:var(--brown);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(250,246,238,0.4);color:var(--warm-white);padding:0.9rem 2.4rem;border-radius:3px;font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all 0.3s}
+.btn-ghost:hover{border-color:var(--sage-light);color:var(--sage-light)}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(168,196,138,0.6);font-size:0.65rem;letter-spacing:3px;text-transform:uppercase}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--sage-light),transparent)}
+
+/* COMMON */
+.section-label{display:block;color:var(--sage);font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:0.7rem;font-weight:600}
+.section-title{font-family:'Bodoni Moda',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;color:var(--brown);line-height:1.2}
+.section-title.light{color:var(--warm-white)}
+.green-line{width:48px;height:3px;background:var(--sage);border-radius:2px;margin:1.2rem 0}
+.green-line.center{margin:1.2rem auto}
+.fade-in{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+.about{padding:7rem 4rem;background:var(--warm-white);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-main{width:100%;height:500px;object-fit:cover;border-radius:8px}
+.about-img-float{position:absolute;bottom:-2rem;right:-2rem;width:190px;height:190px;object-fit:cover;border-radius:8px;border:5px solid var(--warm-white);box-shadow:0 8px 30px rgba(45,80,22,0.2)}
+.about-leaf{position:absolute;top:-1.5rem;left:-1.5rem;width:80px;height:80px;background:var(--forest);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.about-text p{color:rgba(59,36,16,0.72);line-height:1.85;margin-bottom:1rem;font-size:0.97rem}
+.stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--sand)}
+.stat-num{font-family:'Bodoni Moda',serif;font-size:2.4rem;font-weight:700;color:var(--forest);display:block}
+.stat-label{font-size:0.72rem;color:var(--brown-mid);text-transform:uppercase;letter-spacing:1px}
+
+/* MENU */
+.menu{padding:7rem 4rem;background:var(--cream)}
+.menu-header{text-align:center;margin-bottom:3.5rem}
+.menu-tabs{display:flex;justify-content:center;gap:0.6rem;margin-top:1.8rem;flex-wrap:wrap}
+.tab{background:transparent;border:1.5px solid var(--sage);color:var(--forest);padding:0.5rem 1.6rem;border-radius:25px;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;font-family:'Montserrat',sans-serif;font-weight:500}
+.tab.active,.tab:hover{background:var(--forest);border-color:var(--forest);color:var(--warm-white)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.menu-card{background:var(--warm-white);border:1px solid var(--sand);border-radius:10px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(45,80,22,0.15)}
+.menu-card img{width:100%;height:200px;object-fit:cover}
+.menu-card-body{padding:1.3rem}
+.menu-card-body h3{font-family:'Bodoni Moda',serif;font-size:1.08rem;color:var(--brown);margin-bottom:0.4rem}
+.menu-card-body p{color:rgba(59,36,16,0.62);font-size:0.83rem;line-height:1.55;margin-bottom:0.9rem}
+.price-tag{color:var(--forest);font-weight:700;font-size:0.95rem;background:var(--sand-light);padding:0.25rem 0.7rem;border-radius:20px;display:inline-block}
+
+/* EXPERIENCE STRIP */
+.experience{padding:5rem 4rem;background:var(--forest);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;overflow:hidden}
+.exp-item{text-align:center;padding:3rem 2rem;border-right:1px solid rgba(168,196,138,0.2);transition:background 0.3s}
+.exp-item:last-child{border-right:none}
+.exp-item:hover{background:rgba(168,196,138,0.1)}
+.exp-icon{font-size:2.8rem;margin-bottom:1rem;display:block}
+.exp-item h3{font-family:'Bodoni Moda',serif;font-size:1.05rem;color:var(--warm-white);margin-bottom:0.5rem}
+.exp-item p{color:rgba(250,246,238,0.6);font-size:0.82rem;line-height:1.6}
+
+/* SPECIAL OFFER */
+.offer{padding:7rem 4rem;background:var(--sand-light)}
+.offer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.offer-img{width:100%;height:420px;object-fit:cover;border-radius:10px;box-shadow:0 12px 40px rgba(59,36,16,0.2)}
+.offer-tag{display:inline-block;background:var(--forest);color:var(--warm-white);font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;padding:0.4rem 1rem;border-radius:3px;margin-bottom:1rem}
+.offer-card{background:var(--warm-white);border-radius:10px;padding:1.8rem;border-left:4px solid var(--forest);margin-bottom:1rem}
+.offer-card h4{font-family:'Bodoni Moda',serif;font-size:1rem;color:var(--brown);margin-bottom:0.3rem}
+.offer-card p{color:rgba(59,36,16,0.65);font-size:0.83rem;line-height:1.5}
+.offer-badge{display:inline-block;background:var(--sage-light);color:var(--brown);font-size:0.72rem;font-weight:700;padding:0.2rem 0.7rem;border-radius:20px;margin-top:0.5rem}
+
+/* GALLERY */
+.gallery{padding:7rem 4rem;background:var(--warm-white)}
+.gallery-header{text-align:center;margin-bottom:3rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:1rem}
+.g-item{overflow:hidden;border-radius:8px}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.g-item:hover img{transform:scale(1.08)}
+.g-item.tall{grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+
+/* TESTIMONIALS */
+.testimonials{padding:7rem 4rem;background:var(--forest)}
+.testi-header{text-align:center;margin-bottom:4rem}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+.testi-card{background:rgba(250,246,238,0.07);border:1px solid rgba(168,196,138,0.2);padding:2rem;border-radius:10px;transition:background 0.3s}
+.testi-card:hover{background:rgba(250,246,238,0.12)}
+.stars{color:var(--sage-light);font-size:0.95rem;letter-spacing:2px;margin-bottom:1rem}
+.testi-card p{color:rgba(250,246,238,0.78);line-height:1.8;font-size:0.9rem;margin-bottom:1.3rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:0.8rem}
+.testi-av{width:40px;height:40px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;color:var(--brown)}
+.testi-name{font-weight:600;font-size:0.88rem;color:var(--warm-white)}
+.testi-role{font-size:0.73rem;color:rgba(168,196,138,0.7)}
+
+/* FAQ */
+.faq{padding:7rem 4rem;background:var(--cream)}
+.faq-header{text-align:center;margin-bottom:4rem}
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:0.8rem}
+.faq-item{background:var(--warm-white);border:1px solid var(--sand);border-radius:8px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:1.3rem 1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:0.97rem;font-weight:500;color:var(--brown);text-align:left;transition:background 0.2s}
+.faq-q:hover{background:var(--sand-light)}
+.faq-q.open{background:var(--forest);color:var(--warm-white)}
+.faq-arrow{font-size:1.1rem;transition:transform 0.3s;flex-shrink:0}
+.faq-q.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s}
+.faq-a p{padding:0 1.5rem;color:rgba(59,36,16,0.7);font-size:0.88rem;line-height:1.75}
+.faq-item.open .faq-a{max-height:200px}
+.faq-item.open .faq-a p{padding:1rem 1.5rem 1.3rem}
+
+/* VISIT */
+.visit{padding:7rem 4rem;background:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1600&q=80') center/cover fixed;position:relative}
+.visit-overlay{position:absolute;inset:0;background:rgba(28,21,13,0.92)}
+.visit-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1100px;margin:0 auto}
+.visit-info h2{font-family:'Bodoni Moda',serif;font-size:2.5rem;color:var(--warm-white);margin-bottom:1.5rem}
+.info-row{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(168,196,138,0.15)}
+.info-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px}
+.info-row h4{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--sage-light);margin-bottom:0.3rem;font-weight:600}
+.info-row p{color:rgba(250,246,238,0.8);font-size:0.93rem;line-height:1.65}
+.info-row a{color:rgba(250,246,238,0.8);text-decoration:none}
+.info-row a:hover{color:var(--sage-light)}
+.map-box{background:rgba(250,246,238,0.05);border:1px solid rgba(168,196,138,0.2);border-radius:10px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;text-align:center;padding:2rem}
+.map-box p{color:rgba(250,246,238,0.6);font-size:0.88rem;line-height:1.6}
+.map-btn{background:var(--sage);color:var(--brown);padding:0.75rem 2rem;font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all 0.3s;display:inline-block}
+.map-btn:hover{background:var(--sage-light)}
+
+/* NEWSLETTER */
+.newsletter{padding:5rem 4rem;background:var(--sand-light);text-align:center}
+.newsletter h2{font-family:'Bodoni Moda',serif;font-size:2rem;color:var(--brown);margin-bottom:0.7rem}
+.newsletter p{color:rgba(59,36,16,0.65);font-size:0.92rem;margin-bottom:2rem}
+.nl-form{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;max-width:500px;margin:0 auto}
+.nl-form input{flex:1;min-width:200px;padding:0.85rem 1.2rem;border:1.5px solid var(--sand);border-radius:3px;font-family:'Montserrat',sans-serif;font-size:0.88rem;background:var(--warm-white);color:var(--text-dark);outline:none;transition:border-color 0.3s}
+.nl-form input:focus{border-color:var(--forest)}
+.nl-form button{background:var(--forest);color:var(--warm-white);padding:0.85rem 1.8rem;border:none;border-radius:3px;font-size:0.82rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background 0.3s}
+.nl-form button:hover{background:var(--sage)}
+
+/* FOOTER */
+footer{background:var(--brown);padding:3.5rem 4rem 2rem;border-top:3px solid var(--forest)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'Bodoni Moda',serif;font-size:1.5rem;font-weight:900;color:var(--sage-light);letter-spacing:3px;margin-bottom:0.5rem}
+.footer-desc{color:rgba(250,246,238,0.5);font-size:0.82rem;line-height:1.7;margin-bottom:1.2rem}
+.social-links{display:flex;gap:0.7rem}
+.soc{width:36px;height:36px;border:1px solid rgba(168,196,138,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(250,246,238,0.5);font-size:0.72rem;text-decoration:none;transition:all 0.3s}
+.soc:hover{border-color:var(--sage-light);color:var(--sage-light)}
+.footer-col h4{color:var(--sage-light);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;font-weight:600}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col ul a{color:rgba(250,246,238,0.5);text-decoration:none;font-size:0.83rem;transition:color 0.3s}
+.footer-col ul a:hover{color:var(--sage-light)}
+.footer-bottom{border-top:1px solid rgba(250,246,238,0.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:rgba(250,246,238,0.35);flex-wrap:wrap;gap:0.5rem}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .about,.offer-inner,.visit-inner,.footer-top{grid-template-columns:1fr}
+  .about-img-float,.about-leaf{display:none}
+  section,.about,.menu,.gallery,.testimonials,.faq,.visit,.offer,.newsletter{padding:4rem 1.5rem}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .g-item.tall,.g-item.wide{grid-column:span 1;grid-row:span 1}
+  .experience{padding:3rem 1.5rem}
+  footer{padding:3rem 1.5rem 1.5rem}
+}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.15),transparent 40%);
+animation:floatLight 8s ease-in-out infinite;
+z-index:0;
+}
+.hero-content{backdrop-filter:blur(8px);}
+.menu-card,.offer-card,.testi-card,.faq-item{
+box-shadow:0 20px 60px rgba(45,80,22,.12);
+}
+.menu-card:hover,.offer-card:hover,.testi-card:hover{
+transform:translateY(-10px) scale(1.02);
+transition:.5s ease;
+}
+.gallery img{
+filter:saturate(1.1) contrast(1.05);
+}
+nav{
+background:rgba(28,21,13,.82)!important;
+backdrop-filter:blur(22px)!important;
+}
+@keyframes floatLight{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+
+
+body::before{
+content:'';
+position:fixed;
+inset:0;
+pointer-events:none;
+background:
+url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=300&q=80') center/cover;
+opacity:.03;
+mix-blend-mode:multiply;
+z-index:-1;
+}
+.hero-bg{
+background-image:url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1800&q=80')!important;
+transform:scale(1.05);
+}
+.hero-overlay{
+background:linear-gradient(135deg,rgba(20,20,20,.65),rgba(45,80,22,.45));
+}
+.about::before,.gallery::before{
+content:'';
+position:absolute;
+inset:0;
+background:radial-gradient(circle at 10% 20%,rgba(122,158,95,.08),transparent 35%);
+pointer-events:none;
+}
+.about,.gallery{position:relative;}
+
+</style>
+
+<style id="ultra-premium-upgrade">
+.hero-bg{
+animation:heroZoom 18s ease-in-out infinite alternate !important;
+filter:brightness(.22) saturate(1.1) !important;
+}
+.hero::after{
+content:'';
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(255,240,220,.18), transparent 25%),
+radial-gradient(circle at 80% 20%, rgba(212,184,150,.12), transparent 25%);
+pointer-events:none;
+}
+.hero-content{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.12);
+border-radius:24px;
+padding:3rem !important;
+box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+body{
+background:
+linear-gradient(rgba(250,246,238,.96),rgba(250,246,238,.96)),
+url('https://images.unsplash.com/photo-1461988320302-91bde64fc8e4?w=1800&q=80') center fixed !important;
+}
+.menu-card,.offer-card,.testi-card{
+backdrop-filter:blur(14px);
+border-radius:20px !important;
+}
+.section-title{
+letter-spacing:1px;
+}
+.experience{
+background:linear-gradient(135deg,#2D5016,#496a2f) !important;
+}
+.exp-item{
+position:relative;
+overflow:hidden;
+}
+.exp-item::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,transparent,rgba(255,255,255,.08));
+}
+@keyframes heroZoom{
+from{transform:scale(1.05)}
+to{transform:scale(1.15)}
+}
+.floating-leaves{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:2;
+opacity:.18;
+background-image:
+radial-gradient(circle, #A8C48A 2px, transparent 3px),
+radial-gradient(circle, #D4B896 1px, transparent 2px);
+background-size:120px 120px, 80px 80px;
+animation:drift 25s linear infinite;
+}
+@keyframes drift{
+from{transform:translateY(0)}
+to{transform:translateY(-120px)}
+}
+</style>
+</head>
+<body><div class='floating-leaves'></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">VINSTL</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:6309294635" class="nav-cta">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content fade-in visible">
+    <span class="hero-badge">🌿 Kokapet, Hyderabad</span>
+    <h1>Where Nature Meets<br/><em>Exceptional Coffee</em></h1>
+    <p>A sanctuary of flavour nestled on Golden Mile Road — where every cup is crafted with love and every bite feels like home.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#visit" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap fade-in">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="Vinstl Cafe interior"/>
+    <img class="about-img-float" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Coffee cup"/>
+    <div class="about-leaf">🌿</div>
+  </div>
+  <div class="about-text fade-in">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">More Than a Cafe —<br/>It's a Feeling</h2>
+    <div class="green-line"></div>
+    <p>Nestled on Golden Mile Road, Vinstl Cafe was born from a simple belief — that a great cup of coffee has the power to spark ideas, mend moods, and bring people together.</p>
+    <p>We source the finest beans, bake fresh every morning, and brew every cup with intention. Whether you're catching up with a friend, finding your focus, or simply unwinding — Vinstl is your green corner of calm.</p>
+    <div class="stats">
+      <div><span class="stat-num">50+</span><span class="stat-label">Menu Items</span></div>
+      <div><span class="stat-num">3K+</span><span class="stat-label">Happy Guests</span></div>
+      <div><span class="stat-num">100%</span><span class="stat-label">Fresh Daily</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE STRIP -->
+<div class="experience">
+  <div class="exp-item fade-in">
+    <span class="exp-icon">☕</span>
+    <h3>Luxury Estate Coffee</h3>
+    <p>Premium handcrafted brews inspired by world-class reserve cafés.</p>
+  </div>
+  <div class="exp-item fade-in">
+    <span class="exp-icon">🥐</span>
+    <h3>Fresh Daily Bakes</h3>
+    <p>Pastries out of the oven every morning — never frozen.</p>
+  </div>
+  <div class="exp-item fade-in">
+    <span class="exp-icon">🌿</span>
+    <h3>Cosy Green Space</h3>
+    <p>Botanical decor, warm light, and curated playlists.</p>
+  </div>
+  <div class="exp-item fade-in">
+    <span class="exp-icon">🍃</span>
+    <h3>Seasonal Menu</h3>
+    <p>Rotating specials that celebrate what's fresh right now.</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header fade-in">
+    <span class="section-label">What We Serve</span>
+    <h2 class="section-title">Our Signature Menu</h2>
+    <div class="green-line center"></div>
+    <div class="menu-tabs">
+      <button class="tab active" onclick="filterMenu(this,'all')">All Items</button>
+      <button class="tab" onclick="filterMenu(this,'coffee')">Coffee</button>
+      <button class="tab" onclick="filterMenu(this,'tea')">Tea</button>
+      <button class="tab" onclick="filterMenu(this,'bakery')">Bakery</button>
+    </div>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card fade-in" data-cat="coffee">
+      <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80" alt="Espresso"/>
+      <div class="menu-card-body"><h3>Signature Espresso</h3><p>Bold, rich double-shot with a velvety crema — the purist's pick.</p><span class="price-tag">₹120</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="coffee">
+      <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?w=600&q=80" alt="Latte"/>
+      <div class="menu-card-body"><h3>Vinstl Latte</h3><p>Silky steamed milk, espresso, and gorgeous latte art.</p><span class="price-tag">₹180</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="coffee">
+      <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=600&q=80" alt="Cold Brew"/>
+      <div class="menu-card-body"><h3>Cold Brew Cask</h3><p>24-hour steeped, smooth and low-acid. Perfect for Hyderabad afternoons.</p><span class="price-tag">₹210</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="tea">
+      <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80" alt="Matcha"/>
+      <div class="menu-card-body"><h3>Ceremonial Matcha</h3><p>Japanese-grade matcha with oat milk — earthy, creamy, vibrant green.</p><span class="price-tag">₹200</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="tea">
+      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80" alt="Masala Chai"/>
+      <div class="menu-card-body"><h3>Masala Chai</h3><p>Hand-ground spices, whole milk, slow-brewed warmth. Our desi heart.</p><span class="price-tag">₹90</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="tea">
+      <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=600&q=80" alt="Hibiscus Tea"/>
+      <div class="menu-card-body"><h3>Hibiscus Bloom</h3><p>Floral iced hibiscus with lemon and honey — refreshingly vibrant.</p><span class="price-tag">₹150</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="bakery">
+      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Croissant"/>
+      <div class="menu-card-body"><h3>Butter Croissant</h3><p>Flaky, golden, baked every morning. The quintessential cafe companion.</p><span class="price-tag">₹130</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="bakery">
+      <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=600&q=80" alt="Chocolate Cake"/>
+      <div class="menu-card-body"><h3>Dark Chocolate Slice</h3><p>Dense Belgian chocolate cake with cocoa dust and gold leaf.</p><span class="price-tag">₹220</span></div>
+    </div>
+    <div class="menu-card fade-in" data-cat="bakery">
+      <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=600&q=80" alt="Cinnamon Roll"/>
+      <div class="menu-card-body"><h3>Cinnamon Swirl</h3><p>Pillowy rolls with cream cheese glaze and a dusting of cinnamon sugar.</p><span class="price-tag">₹160</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+<section class="offer" id="offers">
+  <div class="offer-inner">
+    <div class="fade-in">
+      <img class="offer-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80" alt="Cafe specials"/>
+    </div>
+    <div class="fade-in">
+      <span class="offer-tag">🍃 Current Specials</span>
+      <h2 class="section-title">Today's Best Deals</h2>
+      <div class="green-line"></div>
+      <div class="offer-card">
+        <h4>Morning Ritual Combo</h4>
+        <p>Any coffee + butter croissant before 10 AM</p>
+        <span class="offer-badge">Save ₹50 · Mon–Fri</span>
+      </div>
+      <div class="offer-card">
+        <h4>Green Hour</h4>
+        <p>All teas and matcha at 20% off between 3–5 PM</p>
+        <span class="offer-badge">Daily Special</span>
+      </div>
+      <div class="offer-card">
+        <h4>Weekend Brunch Platter</h4>
+        <p>Baked platter for two with complimentary cold brew</p>
+        <span class="offer-badge">Sat & Sun Only</span>
+      </div>
+      <a href="tel:6309294635" class="btn-primary" style="margin-top:1.5rem;display:inline-block">Book Your Table</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header fade-in">
+    <span class="section-label">Atmosphere</span>
+    <h2 class="section-title">Step Inside Vinstl</h2>
+    <div class="green-line center"></div>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="g-item tall"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Cafe interior"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1585494156145-1c60a4fe952b?w=600&q=80" alt="Latte art"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&q=80" alt="Pastries"/></div>
+    <div class="g-item wide"><img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=900&q=80" alt="Cafe ambience"/></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80" alt="Coffee beans"/></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testi-header fade-in">
+    <span class="section-label" style="color:var(--sage-light)">Guest Love</span>
+    <h2 class="section-title light">What Our Guests Say</h2>
+    <div class="green-line center"></div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"Vinstl is hands-down the best cafe in Kokapet. The cold brew is exceptional and the croissants are life-changing. I'm here every weekend."</p>
+      <div class="testi-author"><div class="testi-av">AR</div><div><div class="testi-name">Arjun Reddy</div><div class="testi-role">Regular Guest</div></div></div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"The ambience is stunning and the matcha latte is the best I've had outside Japan. Vinstl has become my go-to work-from-cafe spot in Hyderabad."</p>
+      <div class="testi-author"><div class="testi-av">SK</div><div><div class="testi-name">Sneha Kapoor</div><div class="testi-role">Freelance Designer</div></div></div>
+    </div>
+    <div class="testi-card fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"Brought my whole team here and everyone loved it. The masala chai and chocolate slice were absolutely incredible. Will be back very soon!"</p>
+      <div class="testi-author"><div class="testi-av">MK</div><div><div class="testi-name">Meera Krishnan</div><div class="testi-role">Tech Lead</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-header fade-in">
+    <span class="section-label">Got Questions?</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="green-line center"></div>
+  </div>
+  <div class="faq-list fade-in">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do I need a reservation to visit? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>Walk-ins are always welcome! However, for groups of 4 or more, we recommend calling ahead on +91 6309 294 635 to ensure we have space ready for you — especially on weekends.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you offer vegan or dairy-free options? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>Absolutely! We offer oat milk, almond milk, and soy milk as alternatives for all our beverages at no extra charge. Several bakery items are also vegan-friendly — just ask our staff.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Is there Wi-Fi available? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>Yes! Vinstl Cafe offers complimentary high-speed Wi-Fi for all our guests. We also have dedicated work-friendly seating areas with power outlets — perfect for remote workers.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I host a private event or birthday at Vinstl? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>We'd love to host your celebration! We have a semi-private area available for small gatherings (up to 20 people). Reach out to us at abdulruwyedshaik@gmail.com and we'll customize a package for you.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Do you offer takeaway and delivery? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>Yes! All menu items are available for takeaway. We're also available on Swiggy and Zomato for home delivery to nearby areas in Kokapet and Financial District.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What are your payment options? <span class="faq-arrow">+</span></button>
+      <div class="faq-a"><p>We accept all major payment methods — UPI (GPay, PhonePe, Paytm), debit/credit cards, and cash. Online payments via QR code are also available at the counter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="visit-overlay"></div>
+  <div class="visit-inner">
+    <div class="visit-info fade-in">
+      <h2>Come Find Us</h2>
+      <div class="green-line"></div>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div><h4>Location</h4><p>Golden Mile Road, Kokapet<br/>Hyderabad, Telangana</p></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🕐</span>
+        <div><h4>Hours</h4><p>Monday – Friday: 7:00 AM – 10:00 PM<br/>Saturday – Sunday: 8:00 AM – 11:00 PM</p></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📞</span>
+        <div><h4>Phone</h4><p><a href="tel:6309294635">+91 6309 294 635</a></p></div>
+      </div>
+      <div class="info-row" style="border:none;margin:0;padding:0">
+        <span class="info-icon">✉️</span>
+        <div><h4>Email</h4><p><a href="mailto:abdulruwyedshaik@gmail.com">abdulruwyedshaik@gmail.com</a></p></div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <div class="map-box">
+        <span style="font-size:3.5rem">🗺️</span>
+        <p>Golden Mile Road, Kokapet<br/>Hyderabad, Telangana</p>
+        <a class="map-btn" href="https://maps.google.com/?q=Golden+Mile+Road+Kokapet+Hyderabad" target="_blank">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter fade-in">
+  <span class="section-label" style="display:block;text-align:center;margin-bottom:0.5rem">Stay Connected</span>
+  <h2>Get Exclusive Offers & Updates</h2>
+  <p>Subscribe to hear about our seasonal specials, new menu drops, and events first.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="Your email address"/>
+    <button onclick="this.textContent='✓ Subscribed!'">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">VINSTL CAFE</div>
+      <p class="footer-desc">A warm, botanical cafe experience on Golden Mile Road, Kokapet. Crafted beverages, fresh bakes, and good vibes — every single day.</p>
+      <div class="social-links">
+        <a class="soc" href="#" title="Instagram">IG</a>
+        <a class="soc" href="#" title="Facebook">FB</a>
+        <a class="soc" href="#" title="Twitter">X</a>
+        <a class="soc" href="#" title="Zomato">Z</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:6309294635">+91 6309 294 635</a></li>
+        <li><a href="mailto:abdulruwyedshaik@gmail.com">abdulruwyedshaik@gmail.com</a></li>
+        <li><a href="#">Golden Mile Road, Kokapet</a></li>
+        <li><a href="#">Hyderabad, Telangana</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vinstl Cafe. All rights reserved.</span>
+    <span>Made with 🌿 in Hyderabad</span>
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+function filterMenu(btn, cat) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(c => {
+    c.style.display = (cat==='all'||c.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-q').classList.remove('open'); });
+  if(!isOpen) { item.classList.add('open'); btn.classList.add('open'); }
+}
+</script>
+</body>
+</html>
